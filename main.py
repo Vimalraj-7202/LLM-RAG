@@ -9,6 +9,10 @@ from test_semantic import test_search
 from testdocument_embedding import test_document_embedding
 from test_embedded import test_embedded
 from testdocument_loader import doc_loader
+from utils.textChunk import text_chunk
+from test_chunk_embedding import test_generate_chunk_embedding
+from test_vectorStore import test_vector_store
+from test_vectorSearch import test_vector_search
 
 # from testGemini import test_connection
 
@@ -51,8 +55,13 @@ async def startup_event():
     # test_similarity()
     # test_document_embedding()
     # test_search()
-    test_embedded()
+    # test_embedded()
     doc_loader()
+    text_chunk("Welcome to python programming",chunk_overlap=8,chunk_size=10)
+    test_generate_chunk_embedding()
+    test_vector_store()
+    test_vector_search()
+
 
 
 
